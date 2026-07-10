@@ -1,0 +1,254 @@
+{
+    "name": "Integration MySQL",
+    "flow": [
+        {
+            "id": 4,
+            "module": "tally:watchNewResponse",
+            "version": 1,
+            "parameters": {
+                "__IMTHOOK__": 3372290
+            },
+            "mapper": {},
+            "metadata": {
+                "designer": {
+                    "x": -1077,
+                    "y": -45
+                },
+                "restore": {
+                    "parameters": {
+                        "__IMTHOOK__": {
+                            "label": "job Tracker Webhook",
+                            "data": {
+                                "editable": "false"
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "__IMTHOOK__",
+                        "type": "hook:tally",
+                        "label": "Webhook",
+                        "required": true
+                    }
+                ],
+                "interface": [
+                    {
+                        "name": "eventId",
+                        "type": "text",
+                        "label": "Event ID"
+                    },
+                    {
+                        "name": "responseId",
+                        "type": "text",
+                        "label": "Response ID"
+                    },
+                    {
+                        "name": "submissionId",
+                        "type": "text",
+                        "label": "Submission ID"
+                    },
+                    {
+                        "name": "respondentId",
+                        "type": "text",
+                        "label": "Respondent ID"
+                    },
+                    {
+                        "name": "formId",
+                        "type": "text",
+                        "label": "Form ID"
+                    },
+                    {
+                        "name": "formName",
+                        "type": "text",
+                        "label": "Form Name"
+                    },
+                    {
+                        "name": "createdAt",
+                        "type": "date",
+                        "label": "Created at"
+                    },
+                    {
+                        "name": "submissionPdfUrl",
+                        "type": "url",
+                        "label": "Submission PDF URL"
+                    },
+                    {
+                        "name": "submissionPreviewUrl",
+                        "type": "url",
+                        "label": "Submission Preview URL"
+                    },
+                    {
+                        "name": "fields",
+                        "spec": [
+                            {
+                                "name": "Company Name",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Job Role",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Job Link",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Date Applied",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Status",
+                                "type": "array",
+                                "spec": {
+                                    "type": "text"
+                                }
+                            },
+                            {
+                                "name": "Follow Up Date",
+                                "type": "text"
+                            },
+                            {
+                                "name": "Notes",
+                                "type": "text"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Fields"
+                    },
+                    {
+                        "name": "fieldsById",
+                        "spec": [
+                            {
+                                "name": "question_RROR8p",
+                                "label": "Company Name",
+                                "type": "text"
+                            },
+                            {
+                                "name": "question_ooJolX",
+                                "label": "Job Role",
+                                "type": "text"
+                            },
+                            {
+                                "name": "question_GLMLY2",
+                                "label": "Job Link",
+                                "type": "text"
+                            },
+                            {
+                                "name": "question_OLRL8p",
+                                "label": "Date Applied",
+                                "type": "text"
+                            },
+                            {
+                                "name": "question_VVrVvE",
+                                "label": "Status",
+                                "type": "array",
+                                "spec": {
+                                    "type": "text"
+                                }
+                            },
+                            {
+                                "name": "question_Plolvd",
+                                "label": "Follow Up Date",
+                                "type": "text"
+                            },
+                            {
+                                "name": "question_ELpLvq",
+                                "label": "Notes",
+                                "type": "text"
+                            }
+                        ],
+                        "type": "collection",
+                        "label": "Fields by ID"
+                    }
+                ]
+            }
+        },
+        {
+            "id": 5,
+            "module": "mysql:Query",
+            "version": 2,
+            "parameters": {
+                "account": 8907193,
+                "continueWhenNoRes": false,
+                "isToManageDataInSharedTransaction": false,
+                "showWarnings": false
+            },
+            "mapper": {
+                "command": "INSERT INTO job_applications (company_name, job_role, job_link, date_applied, status, follow_up_date, notes)\r\nVALUES ('{{4.fields.`Company Name`}}', '{{4.fields.`Job Role`}}', '{{4.fields.`Job Link`}}', '{{4.fields.`Date Applied`}}', '{{4.fields.Status}}', '{{4.fields.`Follow Up Date`}}', '{{4.fields.Notes}}');"
+            },
+            "metadata": {
+                "designer": {
+                    "x": -777,
+                    "y": -45
+                },
+                "restore": {
+                    "parameters": {
+                        "account": {
+                            "label": "My MySQL connection (Railway MySQL - credentials redacted)",
+                            "data": {
+                                "scoped": "true",
+                                "connection": "mysql"
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "account",
+                        "type": "account:mysql",
+                        "label": "Connection",
+                        "required": true
+                    },
+                    {
+                        "name": "continueWhenNoRes",
+                        "type": "boolean",
+                        "label": "Continue the execution of the route even if the module returns no rows",
+                        "required": true
+                    },
+                    {
+                        "name": "isToManageDataInSharedTransaction",
+                        "type": "boolean",
+                        "label": "Manage data within the shared transaction",
+                        "required": true
+                    },
+                    {
+                        "name": "showWarnings",
+                        "type": "boolean",
+                        "label": "Show warnings from the database",
+                        "required": true
+                    }
+                ],
+                "expect": [
+                    {
+                        "name": "command",
+                        "type": "text",
+                        "label": "Query",
+                        "required": true
+                    }
+                ]
+            }
+        }
+    ],
+    "metadata": {
+        "instant": true,
+        "version": 1,
+        "scenario": {
+            "roundtrips": 1,
+            "maxErrors": 3,
+            "autoCommit": true,
+            "autoCommitTriggerLast": true,
+            "sequential": false,
+            "slots": null,
+            "confidential": false,
+            "dataloss": false,
+            "dlq": false,
+            "freshVariables": false
+        },
+        "designer": {
+            "orphans": []
+        },
+        "zone": "eu1.make.com",
+        "notes": []
+    }
+}
